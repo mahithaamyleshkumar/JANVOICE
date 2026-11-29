@@ -225,7 +225,3 @@ JANVOICE/
 |-- START-WINDOWS.bat
 `-- start-mac-linux.sh
 ```
-
-## License
-
-No license has been specified. All rights remain with the repository owner unless a license is added.
