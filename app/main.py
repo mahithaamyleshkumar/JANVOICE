@@ -8,7 +8,11 @@ from difflib import SequenceMatcher
 from dotenv import load_dotenv
 
 ROOT=Path(__file__).resolve().parent
-DB=ROOT/'janvoice.db'; UP=ROOT/'uploads'; UP.mkdir(exist_ok=True)
+DATA_DIR=Path(os.getenv('JANVOICE_DATA_DIR', str(ROOT)))
+DATA_DIR.mkdir(parents=True,exist_ok=True)
+DB=DATA_DIR/'janvoice.db'
+UP=DATA_DIR/'uploads'
+UP.mkdir(parents=True,exist_ok=True)
 load_dotenv(ROOT.parent/'.env')
 app=FastAPI(title='JANVOICE Civic Intelligence API',version='1.0.0')
 

@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: janvoice
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: JANVOICE_DATA_DIR
+        value: /var/data
+      - key: CITY_NAME
+        value: Bengaluru
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: DEPARTMENT_USERS
+        sync: false
+    disk:
+      name: janvoice-data
+      mountPath: /var/data
+      sizeGB: 1

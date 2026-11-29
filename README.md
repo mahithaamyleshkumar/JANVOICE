@@ -184,6 +184,21 @@ This project is a local evaluation application, not a production municipal syste
 - The application should not be exposed to the public internet without verified authentication, authorization middleware, CSRF protection, upload scanning, rate limiting, HTTPS, and a privacy review.
 - Uploaded evidence is labeled as supplied by the citizen or staff member and is not independently verified.
 
+## Deploy to Render
+
+This repository includes a Render Blueprint in `render.yaml`.
+
+1. Push the latest repository changes to GitHub.
+2. Open the Render Dashboard and select **New > Blueprint**.
+3. Connect the JANVOICE GitHub repository.
+4. Render will detect `render.yaml` and ask for the secret environment values.
+5. Set `ADMIN_EMAILS` and `DEPARTMENT_USERS` to the real staff addresses.
+6. Apply the Blueprint and wait for the health check to pass.
+
+The Blueprint uses a persistent Render disk mounted at `/var/data`. Persistent disks require a paid Render web service plan. If you use a free service plan, remove the `disk` section from `render.yaml` or expect database and upload data to be lost during redeployment or service replacement.
+
+The public URL will use HTTPS and can be added as a custom domain from the Render service settings.
+
 ## Troubleshooting
 
 ### Staff sign-in is denied
