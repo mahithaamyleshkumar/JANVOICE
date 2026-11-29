@@ -195,7 +195,7 @@ This repository includes a Render Blueprint in `render.yaml`.
 5. Set `ADMIN_EMAILS` and `DEPARTMENT_USERS` to the real staff addresses.
 6. Apply the Blueprint and wait for the health check to pass.
 
-The Blueprint uses a persistent Render disk mounted at `/var/data`. Persistent disks require a paid Render web service plan. If you use a free service plan, remove the `disk` section from `render.yaml` or expect database and upload data to be lost during redeployment or service replacement.
+The Blueprint uses Render's free web service plan and stores its database and uploads under `/tmp/janvoice-data`. This is temporary storage: reports and uploaded evidence can be lost when the service restarts, sleeps, or redeploys. The free service may also take a short time to wake up after inactivity. This setup is suitable for trying out the app, not for retaining real reports. Persistent storage requires a paid hosting plan.
 
 The public URL will use HTTPS and can be added as a custom domain from the Render service settings.
 
