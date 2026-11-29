@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" fill="none">
+<defs><linearGradient id="g" x1="38" y1="22" x2="466" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#e7f1e9"/><stop offset="1" stop-color="#edf2ef"/></linearGradient><linearGradient id="r" x1="86" y1="257" x2="429" y2="65" gradientUnits="userSpaceOnUse"><stop stop-color="#8de6bc"/><stop offset="1" stop-color="#72d8e0"/></linearGradient><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter></defs>
+<rect x="1" y="1" width="518" height="318" rx="24" fill="url(#g)" stroke="#79d8bc" stroke-opacity=".2"/>
+<circle cx="381" cy="88" r="53" fill="#8de6bc" fill-opacity=".12" filter="url(#b)"/>
+<path d="M24 78h472M24 126h472M24 174h472M24 222h472M76 24v272M132 24v272M188 24v272M244 24v272M300 24v272M356 24v272M412 24v272M468 24v272" stroke="#719187" stroke-opacity=".16"/>
+<path d="m39 251 91-21 53-50 79 10 55-61 66 17 102-73" stroke="#83b69b" stroke-opacity=".28" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="m39 251 91-21 53-50 79 10 55-61 66 17 102-73" stroke="url(#r)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 9"/>
+<g transform="translate(315 105)"><circle r="22" fill="#8de6bc" fill-opacity=".12"/><circle r="12" fill="#ffffff" stroke="#a9f0ce" stroke-width="2"/><circle r="4" fill="#a9f0ce"/><path d="M-7 4h14M-5 0h10" stroke="#a9f0ce" stroke-width="1.4" stroke-linecap="round"/></g>
+<g transform="translate(130 230)"><circle r="16" fill="#ffffff" stroke="#76dbe1" stroke-width="2"/><path d="M0-6v12M-5 0h10" stroke="#76dbe1" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(440 72)"><circle r="19" fill="#ffffff" stroke="#a9f0ce" stroke-width="2"/><path d="M-5 0h10M0-5v10" stroke="#a9f0ce" stroke-width="1.5" stroke-linecap="round"/></g>
+<rect x="26" y="25" width="139" height="35" rx="8" fill="#f8fbf6" stroke="#a9f0ce" stroke-opacity=".2"/><circle cx="42" cy="42" r="4" fill="#a9f0ce"/><text x="54" y="46" fill="#385e51" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.7">COMMUNITY SIGNAL</text>
+<rect x="337" y="267" width="154" height="31" rx="8" fill="#f8fbf6" stroke="#a9f0ce" stroke-opacity=".2"/><text x="352" y="286" fill="#385e51" font-family="Arial,sans-serif" font-size="9" letter-spacing="1.4">TRACEABLE · LOCAL · HUMAN</text>
+</svg>
