@@ -74,15 +74,7 @@ python -m uvicorn app.main:app --reload
 
 The script creates the virtual environment, installs dependencies, and starts the development server.
 
-## Environment Configuration
 
-Create `.env` in the project root:
-
-```env
-ADMIN_EMAILS=admin@example.com
-DEPARTMENT_USERS=roads@example.org=Roads and Infrastructure;water@example.com=Water Supply
-CITY_NAME=Bengaluru
-OPENAI_API_KEY=
 ```
 
 | Variable | Purpose |
