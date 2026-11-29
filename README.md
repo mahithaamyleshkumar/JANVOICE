@@ -1,75 +1,239 @@
 # JANVOICE
-### Speak Your Problem. Shape Your City.
 
-A runnable, voice-first civic issue reporting and incident intelligence application. The app does not bundle fabricated records or pretend to connect to a municipality. First run starts with an empty persistent SQLite database. Citizen submissions are real records stored locally; configure an administrator address to enable the real review workflow.
+**Speak Your Problem. Shape Your City.**
 
-## Run from VS Code (Windows)
-1. Install Python 3.10+.
-2. Extract this ZIP and open the `JANVOICE` folder in VS Code.
-3. Open `.env.example`, set `ADMIN_EMAILS` to an email you control, then save a copy as `.env`. The server checks this allowlist at every staff sign-in, including for profiles that already exist. The app is local and intended for evaluation; see Security below before internet deployment.
-4. Run `START-WINDOWS.bat`, or in the VS Code terminal run `python -m venv .venv`, activate it, `pip install -r requirements.txt`, then `python -m uvicorn app.main:app --reload`.
-5. Visit http://127.0.0.1:8000. API docs: http://127.0.0.1:8000/docs.
+JANVOICE is a voice-first civic incident reporting application built with FastAPI, SQLite, and a responsive browser interface. It supports citizen reports, duplicate detection, location capture, incident tracking, staff review, department queues, and resolution evidence.
 
-On first start the app installs Python dependencies and initializes `app/janvoice.db`. Internet access is only required to install packages and load OpenStreetMap tiles. No API key is required for core reporting, database persistence, browser speech recognition/synthesis, transparent duplicate suggestions, or the administrator workflow.
+The application runs locally and does not seed fictional incidents. Records are created by users and stored in a local SQLite database.
 
-## What works
-- Citizen account/profile creation, complaint draft/confirmation, persistent complaint IDs, personal tracking.
-- Voice capture and spoken responses using the browser's Web Speech APIs where supported. Users can edit the transcript before submission. Browser support and language coverage vary; keyboard input is always available.
-- GPS capture (with explicit browser permission), manual location, OpenStreetMap map display.
-- Incident clustering suggestions based on matching category and nearby coordinates (or exact location text) plus text overlap. This is a transparent heuristic; every citizen report stays linked separately. It is not represented as semantic AI.
-- Explainable urgency score based on severity, report count and age, recalculated from database records.
-- Admin review/status/department changes, reasoned audit events, and uploaded resolution evidence. Evidence is explicitly labeled administrator supplied, not independently verified.
-- Live search/filtering and analytics from actual database contents. Empty state is shown until real submissions exist.
+## Features
 
-## Real integrations and limitations
-No municipal API is included because the brief supplied no authorized service endpoint or credentials. Statuses represent local platform records only. OpenStreetMap is used for map tiles and the app does not claim an official geocoder. Speech depends on the browser and often its speech service; the app reports unsupported browser behavior instead of simulating a microphone. AI credentials are not required by the working core; no fake AI calls are made. Optional AI integrations should be enabled only with an actual provider endpoint and credentials.
+- Voice input and spoken responses through supported browser Web Speech APIs
+- Text, category, severity, location, and optional GPS capture
+- OpenStreetMap-based map and manual pin selection
+- Transparent duplicate suggestions based on category, text similarity, and nearby location
+- Personal complaint tracking by email
+- Administrator command center
+- Department-specific staff queues
+- Status changes, reasoned audit events, and resolution evidence
+- Live search, filters, and local analytics
+- Persistent SQLite storage
 
-## Data and privacy
-SQLite database: `app/janvoice.db`. Uploaded evidence: `app/uploads/`. Both are local and persistent. Do not collect sensitive personal data in a public deployment without a privacy policy, retention controls, secure authentication, rate limiting, and encrypted transport.
+## Technology
 
-## Security before deployment
-This package is a local demo/evaluation build. Email-based profiles are not password authentication, and the admin header is not a production identity system. Do not expose it to the public internet as-is. A production launch requires verified authentication (for example an OIDC provider), authorization middleware, CSRF protections where applicable, upload scanning/limits, database backups, HTTPS, rate limits and a privacy review.
+- Python 3.10 or later
+- FastAPI
+- Uvicorn
+- SQLite
+- Pydantic
+- HTML, CSS, and JavaScript
+- OpenStreetMap
 
-## Project
-- `app/main.py` FastAPI API and SQLite schema initialization
-- `app/static/` responsive front end
-- `.env.example` configuration template
-- `START-WINDOWS.bat` / `start-mac-linux.sh` launch helpers
+## Quick Start on Windows
 
-## Role-specific sign-in and command center
-Use the dedicated **Department sign-in** destination in the left rail for service staff. Use **Command center** for the administrator portal. The profile button also lets residents and staff switch workspaces. Role selection does not grant permissions by itself; the server checks the email against `.env`.
+1. Clone the repository:
 
-1. Copy `.env.example` to `.env` in the project root.
-2. Replace the example emails with addresses you control. `ADMIN_EMAILS` accepts comma-separated administrator addresses. `DEPARTMENT_USERS` accepts semicolon-separated `email=Department name` entries.
-3. Restart the server after changing `.env`.
-4. Select the relevant sign-in destination, then enter your name and configured email. Existing accounts are re-evaluated against the current allowlist at sign-in, so you do not need to delete the database or recreate your profile.
+   ```powershell
+   git clone https://github.com/mahithaamyleshkumar/JANVOICE.git
+   cd JANVOICE
+   ```
 
-Example:
-```env
-ADMIN_EMAILS=your.name@example.org
-DEPARTMENT_USERS=roads.team@example.org=Roads and Infrastructure;water.team@example.org=Water Supply
+2. Configure environment variables:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+3. Open `.env` and add your own administrator and department email addresses.
+
+4. Run the included launcher:
+
+   ```powershell
+   .\START-WINDOWS.bat
+   ```
+
+5. Open [http://127.0.0.1:8000](http://127.0.0.1:8000).
+
+The API documentation is available at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
+
+## Manual Setup
+
+```powershell
+python -m venv .venv
+.\\.venv\\Scripts\\activate
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+python -m uvicorn app.main:app --reload
 ```
 
-Administrators see the citywide action queue and can assign a department while changing status. Department users only see and update incidents assigned to their configured department. Citizens can submit and track their own reports. A department queue will be empty until an administrator assigns incidents to that department.
+## macOS or Linux
 
-### If staff sign-in is denied
-- Confirm `.env` is in the same `JANVOICE` folder as `START-WINDOWS.bat`.
-- Check the email spelling and the role list above.
-- Stop and restart `START-WINDOWS.bat`; environment changes are read when the server starts.
-- Refresh the page and choose the staff role again. The API returns a direct reason if the email is not configured.
+```bash
+./start-mac-linux.sh
+```
 
-The account form in this local evaluation build identifies users by email and is not password or identity-provider authentication. Do not use it as a public municipal access-control system without adding verified SSO/password authentication.
+The script creates the virtual environment, installs dependencies, and starts the development server.
 
+## Environment Configuration
 
-If a status update is rejected, enter a reason of at least 3 characters in the update note. JANVOICE now validates that field before sending and displays backend validation messages in readable form.
+Create `.env` in the project root:
 
-## Refined citizen location and evidence
-The report screen can request a fresh, high-accuracy browser GPS reading (`maximumAge=0`) and keeps the best fix for up to 18 seconds, stopping early when the device reports 15 m accuracy or better. JANVOICE displays the coordinates to seven decimal places and stores the device-reported accuracy in metres. GPS is a device estimate, not a promise of survey-grade precision. Residents can tap the OpenStreetMap picker to adjust a pin manually. Location is optional; a landmark can be entered without sharing coordinates. Citizen photographs are previewed and uploaded only after the report confirmation, with an 8 MB limit.
+```env
+ADMIN_EMAILS=admin@example.com
+DEPARTMENT_USERS=roads@example.org=Roads and Infrastructure;water@example.com=Water Supply
+CITY_NAME=Bengaluru
+OPENAI_API_KEY=
+```
 
-## Demo flow for a live presentation
-Use a fresh real report entered during the demo. Sign in as a resident, submit a report with a chosen landmark and GPS or map pin, then submit a second nearby report in the same issue category to show duplicate linking. Sign in with the configured administrator address, assign that incident to a department, and sign in through the dedicated **Department sign-in** side-rail destination to show the assigned queue. Record a reasoned status change and attach resolution evidence. Demonstrate tracking with the resident email. All displayed records come from those submissions; the app does not seed fictional incidents.
+| Variable | Purpose |
+| --- | --- |
+| `ADMIN_EMAILS` | Comma-separated email addresses allowed to use the administrator command center |
+| `DEPARTMENT_USERS` | Semicolon-separated `email=Department name` mappings for department staff |
+| `CITY_NAME` | Display name used by the application |
+| `OPENAI_API_KEY` | Reserved for future optional AI integrations; not required for the current application |
 
-The map picker and GPS accuracy are visible to staff in the incident details, so the team can distinguish an on-device GPS estimate from a manually selected map pin.
+Restart the server after changing `.env`. Staff email permissions are checked whenever a staff member signs in.
 
+## Sign-In Roles
 
-For the included example mapping, sign in as oads@example.org (enter only the email, not the =Roads and Infrastructure part). The Department access page now shows the loaded department count and department names from the running server, which helps spot an old server or the wrong .env file.
+### Citizen
+
+Citizens can submit reports, upload citizen photos, track personal reports, and confirm existing incidents.
+
+### Department User
+
+A department user must have an email configured in `DEPARTMENT_USERS`:
+
+```env
+DEPARTMENT_USERS=roads@example.org=Roads and Infrastructure
+```
+
+Department users can view and update only incidents assigned to their department.
+
+### Administrator
+
+An administrator must have an email configured in `ADMIN_EMAILS`:
+
+```env
+ADMIN_EMAILS=admin@example.com
+```
+
+Administrators can view all incidents, assign departments, and change incident statuses.
+
+## Reporting a Civic Incident
+
+1. Sign in as a citizen.
+2. Choose or describe the issue category.
+3. Enter the incident description and location.
+4. Optionally capture GPS coordinates or select a map pin.
+5. Choose a severity level.
+6. Review and confirm the report.
+7. Save the generated complaint ID to track the report.
+
+Reports may be linked to an existing open incident. JANVOICE does not claim that a linked report is a verified duplicate; the match is labeled as a suggestion.
+
+## Duplicate Detection
+
+The duplicate suggestion logic uses:
+
+- Matching report category
+- Text and word similarity
+- Nearby coordinates or matching landmark text
+- A conservative distance threshold
+
+Matching incidents remain separate complaint records. The system does not merge or delete citizen submissions.
+
+## Incident Statuses
+
+- `Reported`
+- `Under Review`
+- `In Progress`
+- `Resolved`
+- `Rejected`
+
+Status changes require a note of at least three characters. The note is added to the incident timeline.
+
+## Data Storage
+
+The application stores data in:
+
+- `app/janvoice.db` - SQLite database
+- `app/uploads/` - uploaded citizen and staff images
+
+These paths are excluded from Git. The database is created automatically on first startup.
+
+Do not put real citizens' sensitive information into a public or internet-accessible deployment.
+
+## API Overview
+
+The main endpoints include:
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Check application status |
+| `POST` | `/api/auth` | Sign in or create a local profile |
+| `GET` | `/api/incidents` | Search and list incidents |
+| `GET` | `/api/incidents/{id}` | View incident details |
+| `POST` | `/api/reports` | Submit a civic report |
+| `GET` | `/api/me/{email}` | View a resident's reports |
+| `PATCH` | `/api/incidents/{id}` | Update status or department |
+| `GET` | `/api/analytics` | Retrieve dashboard analytics |
+| `GET` | `/api/config` | Retrieve public configuration state |
+
+Interactive API documentation is available at `/docs`.
+
+## Security and Deployment Notes
+
+This project is a local evaluation application, not a production municipal system:
+
+- Email profiles are used as local identities, not passwords.
+- The administrator header is not a production authentication mechanism.
+- SQLite is suitable for local evaluation and small deployments, but needs backup and migration controls for production.
+- The application should not be exposed to the public internet without verified authentication, authorization middleware, CSRF protection, upload scanning, rate limiting, HTTPS, and a privacy review.
+- Uploaded evidence is labeled as supplied by the citizen or staff member and is not independently verified.
+
+## Troubleshooting
+
+### Staff sign-in is denied
+
+- Confirm `.env` is in the project root, beside `START-WINDOWS.bat`.
+- Check that the email exactly matches `ADMIN_EMAILS` or `DEPARTMENT_USERS`.
+- Restart the server after editing `.env`.
+- Refresh the browser and sign in again.
+
+### Port 8000 is already in use
+
+Stop the process using port 8000, or start JANVOICE on another port:
+
+```powershell
+python -m uvicorn app.main:app --reload --port 8001
+```
+
+### Voice capture is unavailable
+
+JANVOICE uses browser Web Speech APIs. Support varies by browser and operating system. Keyboard entry is always available.
+
+### Map tiles do not load
+
+The map requires internet access to load OpenStreetMap tiles. Core reporting remains available locally.
+
+## Project Structure
+
+```text
+JANVOICE/
+|-- app/
+|   |-- main.py          FastAPI application and SQLite initialization
+|   |-- static/          Browser interface
+|   |-- uploads/         Uploaded evidence
+|   `-- janvoice.db      SQLite database
+|-- .env.example         Environment configuration template
+|-- .gitignore
+|-- README.md
+|-- requirements.txt
+|-- START-WINDOWS.bat
+`-- start-mac-linux.sh
+```
+
+## License
+
+No license has been specified. All rights remain with the repository owner unless a license is added.
